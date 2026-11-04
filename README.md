@@ -7,18 +7,18 @@ API CRUD desarrollada en NestJS para la gestión de base de datos no relacional 
 ## Tecnologías Implementadas y Versiones
 
 - [Node.js](https://nodejs.org/): 24.21.0 (LTS Krypton)
-- [NestJS](https://github.com/nestjs/nest): 12.1.2
-- Nest CLI: 12.0.8
+- [NestJS](https://github.com/nestjs/nest): 12.3.2
+- Nest CLI: 12.0.11
 - [TypeScript](https://www.typescriptlang.org/): 6.0.3
-- [Mongoose](https://mongoosejs.com/): 9.10.4
-- [MongoDB](https://github.com/mongodb/mongo): 8.3.4
+- [Mongoose](https://mongoosejs.com/): 9.11.4
+- [MongoDB](https://github.com/mongodb/mongo): 7.0.14
 - [pnpm](https://pnpm.io/): 12.9.1
 
 ## Prerrequisitos
 
 - Node.js >= 24.21.0
 - pnpm >= 12.9.1, habilitado con `corepack enable pnpm`
-- Una instancia de MongoDB >= 8.0 accesible
+- Una instancia de MongoDB >= 4.4 accesible (requisito del driver `mongodb` 7.x)
 - Docker (opcional, para levantar MongoDB en local)
 
 ## Variables de Entorno
@@ -73,7 +73,7 @@ La documentación OpenAPI queda disponible en `http://localhost:8080/swagger` y 
 docker run -d --name mongo-clausulas -p 27017:27017 \
   -e MONGO_INITDB_ROOT_USERNAME=admin \
   -e MONGO_INITDB_ROOT_PASSWORD=admin \
-  mongo:8.3.4
+  mongo:7.0.14
 ```
 
 ### Ejecución Pruebas
@@ -111,7 +111,7 @@ Requisitos:
 ```shell
 # MongoDB local (si el contenedor ya existe: docker start mongo-clausulas)
 docker run -d --name mongo-clausulas -p 27017:27017 \
-  -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=admin mongo:8.3.4
+  -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=admin mongo:7.0.14
 ```
 
 El `.env` debe tener las variables `CLAUSUAS_PARAGRAFOS_DB_*` apuntando a esa instancia (usuario, clave,
@@ -169,13 +169,15 @@ Resultado de `pnpm audit` sobre la rama `develop` sin cambios y sobre esta rama:
 | -- | -- | -- |
 | Crítica | 2 | 0 |
 | Alta | 46 | 0 |
-| Moderada | 23 | 0 |
-| Baja | 11 | 0 |
-| **Total** | **82** | **0** |
+| Moderada | 23 | 2 |
+| Baja | 11 | 1 |
+| **Total** | **82** | **3** |
+
+`pnpm audit --prod` no reporta vulnerabilidades. Las 3 alertas restantes son de dependencias transitivas de desarrollo y no llegan a la imagen de producción. No se corrigieron porque ninguna versión parcheada cabe en los rangos que declaran los paquetes que las usan:
 
 Alertas críticas resueltas:
 
-- `mongoose` 8.x: [GHSA-vg7j-7cwx-8wgw](https://github.com/advisories/GHSA-vg7j-7cwx-8wgw), resuelta con Mongoose 9.10.4.
+- `mongoose` 8.x: [GHSA-vg7j-7cwx-8wgw](https://github.com/advisories/GHSA-vg7j-7cwx-8wgw), resuelta con Mongoose 9.11.4.
 - `form-data` 4.0.0 a 4.0.5 (dependencia transitiva): [GHSA-fjxv-7rqg-78g4](https://github.com/advisories/GHSA-fjxv-7rqg-78g4).
 
 Otras alertas relevantes resueltas: `@nestjs/common` ([GHSA-cj7v-w2c7-cp7c](https://github.com/advisories/GHSA-cj7v-w2c7-cp7c)),
@@ -185,8 +187,8 @@ Otras alertas relevantes resueltas: `@nestjs/common` ([GHSA-cj7v-w2c7-cp7c](http
 | Área | Antes | Después | Motivo |
 | -- | -- | -- | -- |
 | Runtime | Node `current` (sin fijar) | Node 24.21.0 LTS | Imagen base reproducible en Docker y Drone |
-| Framework | NestJS 10.4.4 | NestJS 12.1.2 | Corrige alertas de `@nestjs/common` y `@nestjs/core`; Express 5 y paquetes ESM |
-| ODM | Mongoose 8.7.0 | Mongoose 9.10.4 | Corrige la alerta crítica y 3 más de `mongoose`; retiro de APIs deprecadas |
+| Framework | NestJS 10.4.4 | NestJS 12.3.2 | Corrige alertas de `@nestjs/common` y `@nestjs/core`; Express 5 y paquetes ESM |
+| ODM | Mongoose 8.7.0 | Mongoose 9.11.4 | Corrige la alerta crítica y 3 más de `mongoose`; retiro de APIs deprecadas |
 | Lenguaje | TypeScript 5.6.2 | TypeScript 6.0.3 | Máxima versión dentro del peer range de `@nestjs/swagger` 12 |
 | Lint | ESLint 8.57.1 (`.eslintrc.js`) | ESLint 10 (flat config) | El formato `.eslintrc` fue retirado en ESLint 10 |
 | Pruebas | Jest 29.7.0 | Jest 30.5.2 | Actualiza dependencias transitivas con alertas (`glob`, `minimatch`, `brace-expansion`) |
