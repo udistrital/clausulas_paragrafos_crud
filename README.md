@@ -194,7 +194,6 @@ Otras alertas relevantes resueltas: `@nestjs/common` ([GHSA-cj7v-w2c7-cp7c](http
 | Pruebas | Jest 29.7.0 | Jest 30.5.2 | Actualiza dependencias transitivas con alertas (`glob`, `minimatch`, `brace-expansion`) |
 | Validación | class-validator 0.14.1 | class-validator 0.15.1 | Corrige `validator` ([GHSA-vghf-hv5q-vc2g](https://github.com/advisories/GHSA-vghf-hv5q-vc2g)) |
 | Gestor | pnpm 9.11.0 + doble lockfile | pnpm 12.9.1, lockfile único | `package-lock.json` y `pnpm-lock.yaml` coexistían con grafos de dependencias distintos |
-| Dependabot | Sin configuración | `.github/dependabot.yml` | Actualizaciones semanales agrupadas para npm y Docker |
 
 Paquetes retirados por quedar obsoletos o redundantes:
 
