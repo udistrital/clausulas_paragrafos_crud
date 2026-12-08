@@ -6,11 +6,29 @@ API CRUD desarrollada en NestJS para la gestión de base de datos no relacional 
 
 ## Tecnologías Implementadas y Versiones
 
-- [NestJS](https://github.com/nestjs/nest): 20.17.0
-- Nest CLI: 10.4.5
-- [MongoDB](https://github.com/mongodb/mongo): 7.0.14
-- NPM: 10.8.2
+- [Node.js](https://nodejs.org/): 24.21.0
+- [NestJS](https://github.com/nestjs/nest): 12.3.2
+- [Nest CLI](https://docs.nestjs.com/cli/overview): 12.0.11
+- [MongoDB](https://github.com/mongodb/mongo): 7.0.14 (versión mínima soportada: 4.4, requisito del driver `mongodb` 7.x)
+- [pnpm](https://pnpm.io/): 12.9.1
 
+## Instalación
+
+```shell
+#1. Clonar el repositorio
+git clone  https://github.com/udistrital/clausulas_paragrafos_crud.git #Opcion 1: Via HTTPS
+git clone  git@github.com:udistrital/clausulas_paragrafos_crud.git #Opcion 2: Via SSH
+
+#2. Moverse a la carpeta del repositorio
+cd clausulas_paragrafos_crud
+
+#3. Moverse a la rama **develop**
+git pull origin develop && git checkout develop
+
+#4. Instalar pnpm y las dependencias
+npm install -g pnpm
+pnpm install --frozen-lockfile
+```
 
 ## Variables de Entorno
 
@@ -21,50 +39,63 @@ CLAUSUAS_PARAGRAFOS_DB_HOST=[Host de la base de datos]
 CLAUSUAS_PARAGRAFOS_DB_PORT=[Puerto de conexión con la base de datos]
 CLAUSUAS_PARAGRAFOS_DB_NAME=[nombre de la base de datos]
 CLAUSUAS_PARAGRAFOS_DB_AUTH=[nombre de la base de datos de credenciales]
+PORT=[puerto en el que expone el servicio, 8080 por defecto]
 ```
 
-**NOTA:** Las variables se asignan en una archivo privado .env
+**NOTA:** Las variables se asignan en un archivo privado .env
 
 ## Ejecución del Proyecto
 
 ```shell
-#1. Clonar el repositorio
-git clone  https://github.com/udistrital/clausulas_paragrafos_crud.git #Opcion 1: Via HTTPS
-git clone  git@github.com:udistrital/clausulas_paragrafos_crud.git #Opcion 2: Via SSH
-
-
-#2. Moverse a la carpeta del repositorio
-cd clausulas_paragrafos_crud
-
-#3. Moverse a la rama **develop**
-git pull origin develop && git checkout develop
-
-#4. Instalar dependencias
-npm install
-
-# Si no se instalan en su totalidad, ejecutar:
-npm install --save @nestjs/mongoose mongoose
-npm install --save @nestjs/swagger swagger-ui-express
-
-# 5. Crear el archivo .env y asignar las variables de entorno
+# 1. Crear el archivo .env y asignar las variables de entorno
 touch .env
+
+# 2. Levantar el servicio
+pnpm run start:dev
 ```
 
-### Ejecución Pruebas
+## Ejecución Pruebas
 
 Pruebas unitarias
 ```shell
 # Test
-npm test
+pnpm test
 
 # Se ejecutará jest, validando los casos de prueba en los archivos .spec.ts
+
+# Test con reporte de cobertura (carpeta coverage/)
+pnpm run test:cov
 ```
+
+Pruebas e2e
+```shell
+# Valida el endpoint de salud (no requiere MongoDB ni .env)
+pnpm run test:e2e
+```
+
+Pruebas de integración
+```shell
+# Requiere una MongoDB accesible y el .env configurado.
+# Usan la base clausulas_integration (o INTEGRATION_DB_NAME) y la eliminan al terminar.
+pnpm run test:integration
+```
+
+Análisis estático y formato
+```shell
+# Lint (corrige automáticamente lo que pueda, --fix)
+pnpm run lint
+
+# Formato con Prettier
+pnpm run format
+```
+
+**NOTA:** Use siempre `pnpm test` y no `jest` directamente: los scripts ejecutan Jest con `--experimental-vm-modules`.
 
 # Estado CI
 
-| Develop | Relese 0.0.1 | Master |
+| Develop | Release 0.0.1 | Master |
 | -- | -- | -- |
-| [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/clausulas_paragrafos_crud/status.svg?ref=refs/heads/develop)](https://hubci.portaloas.udistrital.edu.co/udistrital/espacios_academicos_crud) | [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/clausulas_paragrafos_crud/status.svg?ref=refs/heads/release/0.0.1)](https://hubci.portaloas.udistrital.edu.co/udistrital/espacios_academicos_crud) | [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/clausulas_paragrafos_crud/status.svg)](https://hubci.portaloas.udistrital.edu.co/udistrital/espacios_academicos_crud) |
+| [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/clausulas_paragrafos_crud/status.svg?ref=refs/heads/develop)](https://hubci.portaloas.udistrital.edu.co/udistrital/clausulas_paragrafos_crud) | [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/clausulas_paragrafos_crud/status.svg?ref=refs/heads/release/0.0.1)](https://hubci.portaloas.udistrital.edu.co/udistrital/clausulas_paragrafos_crud) | [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/clausulas_paragrafos_crud/status.svg)](https://hubci.portaloas.udistrital.edu.co/udistrital/clausulas_paragrafos_crud) |
 
 # Modelo de Datos
 
