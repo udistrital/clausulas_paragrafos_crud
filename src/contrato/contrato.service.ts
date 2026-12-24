@@ -23,7 +23,7 @@ export class ContratoService {
     estructuraDto: CreateContratoEstructuraDto,
   ): Promise<any> {
     const existingOrdenClausula = await this.ordenClausulaModel
-      .findOne({ contrato_id: contratoId })
+      .findOne({ contrato_id: contratoId, activo: true })
       .exec();
     if (existingOrdenClausula) {
       throw new ConflictException('Ya existen estructuras para este contrato');
@@ -193,12 +193,19 @@ export class ContratoService {
     contratoId: number,
     estructuraDto: CreateContratoEstructuraDto,
   ): Promise<any> {
+    // Si no hay lista activa, el upsert crea una con los campos del filtro (activo: true).
+    const alCrear = {
+      creado_por: estructuraDto.creado_por,
+      actualizado_por: estructuraDto.actualizado_por,
+      fecha_creacion: new Date(),
+    };
     const ordenClausula = await this.ordenClausulaModel
       .findOneAndUpdate(
-        { contrato_id: contratoId },
+        { contrato_id: contratoId, activo: true },
         {
           clausula_ids: estructuraDto.clausula_ids,
           fecha_modificacion: new Date(),
+          $setOnInsert: alCrear,
         },
         { returnDocument: 'after', upsert: true },
       )
@@ -208,10 +215,15 @@ export class ContratoService {
       estructuraDto.paragrafos.map(async (paragrafo) => {
         return await this.ordenParagrafoModel
           .findOneAndUpdate(
-            { contrato_id: contratoId, clausula_id: paragrafo.clausula_id },
+            {
+              contrato_id: contratoId,
+              clausula_id: paragrafo.clausula_id,
+              activo: true,
+            },
             {
               paragrafo_ids: paragrafo.paragrafo_ids,
               fecha_modificacion: new Date(),
+              $setOnInsert: alCrear,
             },
             { returnDocument: 'after', upsert: true },
           )

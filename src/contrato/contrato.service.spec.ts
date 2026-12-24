@@ -94,6 +94,7 @@ describe('ContratoService', () => {
 
       expect(ordenClausulaModel.findOne).toHaveBeenCalledWith({
         contrato_id: mockContratoId,
+        activo: true,
       });
       expect(ordenClausulaModel.create).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -187,13 +188,21 @@ describe('ContratoService', () => {
       const result = await service.put(mockContratoId, mockUpdateDto);
 
       expect(ordenClausulaModel.findOneAndUpdate).toHaveBeenCalledWith(
-        { contrato_id: mockContratoId },
+        { contrato_id: mockContratoId, activo: true },
         expect.objectContaining({
           clausula_ids: mockUpdateDto.clausula_ids,
+          $setOnInsert: expect.objectContaining({
+            creado_por: 1,
+            actualizado_por: 1,
+          }),
         }),
-        expect.any(Object),
+        expect.objectContaining({ upsert: true }),
       );
-      expect(ordenParagrafoModel.findOneAndUpdate).toHaveBeenCalledTimes(1);
+      expect(ordenParagrafoModel.findOneAndUpdate).toHaveBeenCalledWith(
+        { contrato_id: mockContratoId, clausula_id: '1', activo: true },
+        expect.objectContaining({ paragrafo_ids: ['1', '2'] }),
+        expect.objectContaining({ upsert: true }),
+      );
       expect(result).toBeDefined();
     });
   });
