@@ -191,16 +191,28 @@ describe('ContratoService', () => {
         { contrato_id: mockContratoId, activo: true },
         expect.objectContaining({
           clausula_ids: mockUpdateDto.clausula_ids,
+          actualizado_por: 1,
           $setOnInsert: expect.objectContaining({
             creado_por: 1,
-            actualizado_por: 1,
+            fecha_creacion: expect.any(Date),
           }),
         }),
         expect.objectContaining({ upsert: true }),
       );
+      expect(
+        (ordenClausulaModel.findOneAndUpdate as jest.Mock).mock.calls[0][1]
+          .$setOnInsert,
+      ).not.toHaveProperty('actualizado_por');
       expect(ordenParagrafoModel.findOneAndUpdate).toHaveBeenCalledWith(
         { contrato_id: mockContratoId, clausula_id: '1', activo: true },
-        expect.objectContaining({ paragrafo_ids: ['1', '2'] }),
+        expect.objectContaining({
+          paragrafo_ids: ['1', '2'],
+          actualizado_por: 1,
+          $setOnInsert: expect.objectContaining({
+            creado_por: 1,
+            fecha_creacion: expect.any(Date),
+          }),
+        }),
         expect.objectContaining({ upsert: true }),
       );
       expect(result).toBeDefined();

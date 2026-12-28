@@ -196,7 +196,6 @@ export class ContratoService {
     // Si no hay lista activa, el upsert crea una con los campos del filtro (activo: true).
     const alCrear = {
       creado_por: estructuraDto.creado_por,
-      actualizado_por: estructuraDto.actualizado_por,
       fecha_creacion: new Date(),
     };
     const ordenClausula = await this.ordenClausulaModel
@@ -204,6 +203,7 @@ export class ContratoService {
         { contrato_id: contratoId, activo: true },
         {
           clausula_ids: estructuraDto.clausula_ids,
+          actualizado_por: estructuraDto.actualizado_por,
           fecha_modificacion: new Date(),
           $setOnInsert: alCrear,
         },
@@ -222,6 +222,7 @@ export class ContratoService {
             },
             {
               paragrafo_ids: paragrafo.paragrafo_ids,
+              actualizado_por: estructuraDto.actualizado_por,
               fecha_modificacion: new Date(),
               $setOnInsert: alCrear,
             },
