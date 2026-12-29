@@ -94,6 +94,7 @@ describe('ContratoService', () => {
 
       expect(ordenClausulaModel.findOne).toHaveBeenCalledWith({
         contrato_id: mockContratoId,
+        activo: true,
       });
       expect(ordenClausulaModel.create).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -187,13 +188,33 @@ describe('ContratoService', () => {
       const result = await service.put(mockContratoId, mockUpdateDto);
 
       expect(ordenClausulaModel.findOneAndUpdate).toHaveBeenCalledWith(
-        { contrato_id: mockContratoId },
+        { contrato_id: mockContratoId, activo: true },
         expect.objectContaining({
           clausula_ids: mockUpdateDto.clausula_ids,
+          actualizado_por: 1,
+          $setOnInsert: expect.objectContaining({
+            creado_por: 1,
+            fecha_creacion: expect.any(Date),
+          }),
         }),
-        expect.any(Object),
+        expect.objectContaining({ upsert: true }),
       );
-      expect(ordenParagrafoModel.findOneAndUpdate).toHaveBeenCalledTimes(1);
+      expect(
+        (ordenClausulaModel.findOneAndUpdate as jest.Mock).mock.calls[0][1]
+          .$setOnInsert,
+      ).not.toHaveProperty('actualizado_por');
+      expect(ordenParagrafoModel.findOneAndUpdate).toHaveBeenCalledWith(
+        { contrato_id: mockContratoId, clausula_id: '1', activo: true },
+        expect.objectContaining({
+          paragrafo_ids: ['1', '2'],
+          actualizado_por: 1,
+          $setOnInsert: expect.objectContaining({
+            creado_por: 1,
+            fecha_creacion: expect.any(Date),
+          }),
+        }),
+        expect.objectContaining({ upsert: true }),
+      );
       expect(result).toBeDefined();
     });
   });
