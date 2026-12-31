@@ -9,8 +9,11 @@ API CRUD desarrollada en NestJS para la gestión de base de datos no relacional 
 - [Node.js](https://nodejs.org/): 24.21.0
 - [NestJS](https://github.com/nestjs/nest): 12.3.2
 - [Nest CLI](https://docs.nestjs.com/cli/overview): 12.0.11
-- [MongoDB](https://github.com/mongodb/mongo): 7.0.14 (versión mínima soportada: 4.4, requisito del driver `mongodb` 7.x)
+- [MongoDB](https://github.com/mongodb/mongo): versión mínima soportada 4.0
+- [Mongoose](https://mongoosejs.com/): 8.15.2 (driver `mongodb` 6.16)
 - [pnpm](https://pnpm.io/): 12.9.1
+
+**NOTA:** `mongoose` está fijado en `~8.15.2` porque la base de los ambientes es MongoDB 4.0 (wire version 7). El driver `mongodb` 6.17 y posteriores (Mongoose 8.16 o superior) exige MongoDB 4.2, y el driver 7.x (Mongoose 9) exige 4.4. No suba `mongoose` de versión menor hasta que la base se actualice.
 
 ## Instalación
 
